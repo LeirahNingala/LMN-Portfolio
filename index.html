@@ -48,7 +48,8 @@
   img{max-width:100%; display:block;}
   .wrap{max-width:var(--wrap); margin:0 auto; padding:0 32px;}
   section{padding:104px 0; position:relative;}
-  .hairline{border-top:1px solid var(--border-soft);}
+  .hairline::before{content:""; position:absolute; top:0; left:32px; right:32px; height:1px; background:var(--border-soft);}
+  section.wrap{padding-top:88px; padding-bottom:88px;}
   ::selection{background:var(--violet); color:#0A0A10;}
   :focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
   code, .mono{font-family:var(--mono);}
@@ -146,9 +147,10 @@
   }
 
   /* ---------- SECTION HEADS ---------- */
-  .head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:52px; flex-wrap:wrap;}
-  .head h2{font-size:clamp(28px,3.4vw,42px);}
-  .head p{color:var(--mute); max-width:38ch; font-size:15px;}
+  .head{display:grid; gap:12px; justify-items:start; margin-bottom:44px;}
+  .head .eyebrow{margin-bottom:0;}
+  .head h2{font-size:clamp(28px,3.4vw,42px); line-height:1.1;}
+  .head p{color:var(--mute); max-width:62ch; font-size:16px; line-height:1.6;}
   .inline-link{color:var(--cyan); text-decoration:underline; text-underline-offset:3px;}
 
   /* ---------- ABOUT ---------- */
@@ -282,6 +284,9 @@
   @media (max-width:640px){
     .wrap{padding:0 20px;}
     section{padding:68px 0;}
+    section.wrap{padding-top:60px; padding-bottom:60px;}
+    .hairline::before{left:20px; right:20px;}
+    .head{margin-bottom:32px;}
     .nav-links{display:none;}
     .nav-inner{padding:0 20px;}
     .skills-grid{grid-template-columns:1fr;}
@@ -409,7 +414,7 @@
   </section>
 
   <!-- PRACTICE -->
-  <section class="wrap" id="practice">
+  <section class="wrap hairline" id="practice">
     <div class="head">
       <span class="eyebrow">what-i-do</span>
       <h2>Three practices, one designer</h2>
@@ -456,7 +461,7 @@
   </section>
 
   <!-- SELECTED WORK -->
-  <section class="wrap" id="work">
+  <section class="wrap hairline" id="work">
     <div class="head">
       <span class="eyebrow">selected-work</span>
       <h2>Selected work</h2>
